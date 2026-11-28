@@ -1,0 +1,651 @@
+/* Ju's Nikki: hoja de estilos única, escrita a mano. */
+
+/* ---------- Variables ---------- */
+
+:root {
+  --papel: #F2F3F0;            /* fondo general */
+  --tinta: #15181C;            /* texto */
+  --indigo: #1F3A5F;           /* botones, enlaces, kanji de tarjetas, franjas */
+  --bermellon: #B5321C;        /* acento: kanji del logo y de la portada */
+  --bermellon-claro: #F0745C;  /* el mismo acento sobre fondo oscuro */
+  --gris-texto: #555C66;       /* texto secundario sobre papel */
+  --gris-claro: #A9B0B8;       /* texto secundario sobre tinta */
+  --linea: #D5D8D2;            /* bordes de tarjetas y tablas */
+  --verde: #1F5F3A;            /* estados «En construcción» y «Activo» */
+
+  /* Tonos de apoyo que usa el diseño de referencia */
+  --blanco: #FFFFFF;
+  --tinta-suave: #2B3138;      /* párrafos sobre papel */
+  --papel-oscuro: #DCDFD9;     /* miniatura sin imagen */
+  --linea-punteada: #9AA09A;   /* tarjeta del proyecto sin nombre */
+
+  --fuente: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ancho: 1120px;
+  --margen: 24px;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul[role="list"] {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--indigo);
+}
+
+a:hover {
+  color: var(--bermellon);
+}
+
+:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--indigo);
+  color: var(--blanco);
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.saltar:focus {
+  top: 8px;
+  color: var(--blanco);
+  outline-color: var(--bermellon);
+}
+
+/* ---------- Olas seigaiha ---------- */
+
+.olas {
+  background-color: var(--indigo);
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 0 9px, rgba(255, 255, 255, .16) 9px 10px, transparent 10px 19px, rgba(255, 255, 255, .16) 19px 20px, transparent 20px 29px, rgba(255, 255, 255, .16) 29px 30px, transparent 30px),
+    radial-gradient(circle at 50% 100%, transparent 0 9px, rgba(255, 255, 255, .16) 9px 10px, transparent 10px 19px, rgba(255, 255, 255, .16) 19px 20px, transparent 20px 29px, rgba(255, 255, 255, .16) 29px 30px, transparent 30px);
+  background-size: 60px 30px;
+  background-position: 0 0, 30px 15px;
+}
+
+.olas--franja {
+  height: 90px;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-block: 8px;
+  color: var(--tinta);
+  font-size: 22px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--tinta);
+}
+
+.logo__kanji {
+  color: var(--bermellon);
+  font-size: 18px;
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  row-gap: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.navegacion a {
+  padding-block: 12px;
+  text-decoration: none;
+}
+
+.navegacion a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-end;
+  padding-top: 56px;
+  padding-bottom: 72px;
+  /* La caja de línea del kanji vertical es más ancha que su tinta;
+     sin esto, a 390 px asoma 9 px por la derecha y la página se desplaza. */
+  overflow-x: clip;
+}
+
+.portada__texto {
+  flex: 999 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.portada__etiqueta {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--gris-texto);
+}
+
+.portada__titulo {
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.03em;
+}
+
+.portada__frase {
+  max-width: 34ch;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.portada__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.portada__kanji {
+  flex: 1 1 200px;
+  font-size: clamp(120px, 18vw, 240px);
+  line-height: .9;
+  font-weight: 900;
+  color: var(--bermellon);
+  writing-mode: vertical-rl;
+  letter-spacing: .04em;
+}
+
+.boton {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 1px solid var(--indigo);
+  border-radius: 4px;
+  background: var(--indigo);
+  color: var(--blanco);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.boton:hover {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.boton--borde {
+  background: transparent;
+  color: var(--indigo);
+}
+
+.boton--borde:hover {
+  border-color: var(--indigo);
+  background: var(--indigo);
+  color: var(--blanco);
+}
+
+/* ---------- Secciones de la portada ---------- */
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.seccion--entradas {
+  padding-top: 72px;
+  padding-bottom: 40px;
+}
+
+.seccion--familia {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.seccion__cabeza {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seccion__cabeza--fila {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.seccion h2 {
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -.01em;
+}
+
+.seccion__intro {
+  max-width: 60ch;
+  font-size: 18px;
+  color: var(--tinta-suave);
+}
+
+.enlace-fuerte {
+  padding-block: 12px;
+  font-weight: 700;
+}
+
+.vacio {
+  color: var(--gris-texto);
+}
+
+/* ---------- Tarjeta de entrada ---------- */
+
+.entradas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.entrada {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+/* Con una o dos entradas, la tarjeta conserva el ancho que tendría en una fila de tres. */
+@media (min-width: 700px) {
+  .entrada {
+    max-width: calc((var(--ancho) - 2 * var(--margen) - 2 * 24px) / 3);
+  }
+}
+
+.entrada__enlace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.entrada__enlace:hover {
+  color: var(--tinta);
+}
+
+.entrada__enlace:hover .entrada__titulo {
+  color: var(--bermellon);
+  text-decoration: underline;
+}
+
+.entrada__miniatura {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--papel-oscuro);
+  color: var(--gris-texto);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+img.entrada__miniatura {
+  display: block;
+  padding: 0;
+  object-fit: cover;
+}
+
+.entrada__miniatura--codigo {
+  background: var(--indigo);
+  color: var(--blanco);
+}
+
+.entrada__meta {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--gris-texto);
+}
+
+.entrada__titulo {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tarjeta de proyecto ---------- */
+
+.familia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.familia__elemento {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+}
+
+.proyecto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+a.proyecto:hover {
+  border-color: var(--indigo);
+  color: var(--tinta);
+}
+
+.proyecto__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.proyecto__kanji {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--indigo);
+}
+
+.proyecto__repo {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.proyecto__descripcion {
+  color: var(--tinta-suave);
+}
+
+.proyecto--vacio {
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--linea-punteada);
+  background: transparent;
+  color: var(--gris-texto);
+}
+
+.proyecto--vacio .proyecto__repo {
+  font-weight: 400;
+}
+
+.estado {
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.estado--construccion {
+  color: var(--verde);
+}
+
+.estado--siguiente {
+  color: var(--indigo);
+}
+
+.estado--idea {
+  border-style: dashed;
+  color: var(--gris-texto);
+}
+
+.estado--listo {
+  border-color: var(--verde);
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+/* ---------- Páginas interiores ---------- */
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.pagina__cabeza {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pagina__meta {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--gris-texto);
+}
+
+.pagina__titulo {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+
+.prosa {
+  max-width: 65ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--tinta-suave);
+  overflow-wrap: break-word;
+}
+
+.prosa > * + * {
+  margin-top: 1em;
+}
+
+/* El relleno vertical de un enlace en línea no mueve el texto,
+   pero amplía su zona de toque hasta 44 px. */
+.prosa a {
+  padding-block: 9px;
+}
+
+.prosa h2,
+.prosa h3 {
+  margin-top: 1.6em;
+  color: var(--tinta);
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -.01em;
+}
+
+.prosa ul,
+.prosa ol {
+  padding-left: 1.4em;
+}
+
+.prosa code {
+  font-family: var(--mono);
+  font-size: .9em;
+}
+
+.prosa pre {
+  padding: 16px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--blanco);
+  overflow-x: auto;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding-block: 48px;
+  color: var(--blanco);
+}
+
+.pie__interior {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Cada bloque lleva fondo índigo liso para que el texto no se lea sobre las olas. */
+.pie__bloque {
+  border-radius: 4px;
+  background: var(--indigo);
+}
+
+.pie__quien {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+}
+
+.pie__nombre {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.pie__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  padding: 4px 16px;
+  font-weight: 700;
+}
+
+.pie__enlaces a,
+.pie__enlaces span {
+  display: inline-block;
+  padding-block: 12px;
+  color: var(--blanco);
+  overflow-wrap: anywhere;
+}
+
+.pie__enlaces a:hover {
+  color: var(--blanco);
+  text-decoration-thickness: 2px;
+}
+
+.pie :focus-visible {
+  outline-color: var(--blanco);
+}
+
+/* ---------- Correo enmascarado ---------- */
+
+.correo {
+  font-family: var(--mono);
+  font-size: .9em;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+
+/* Tramos falsos que solo ven los bots; ver layouts/_shortcodes/correo.html. */
+.correo__trampa {
+  display: none;
+}

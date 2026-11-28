@@ -1,0 +1,22 @@
+<footer class="pie olas">
+  <div class="contenedor pie__interior">
+    <div class="pie__bloque pie__quien">
+      <span class="pie__nombre">{{ site.Params.autor }}</span>
+      <span>{{ site.Params.presentacion }}</span>
+    </div>
+    <ul class="pie__bloque pie__enlaces" role="list">
+      {{- with site.Params.github }}
+      <li><a href="{{ . }}">GitHub</a></li>
+      {{- end }}
+      {{- with site.Params.canalVideo }}
+      <li><a href="{{ . }}">Canal de video</a></li>
+      {{- end }}
+      <li>
+        {{- /* El correo no se repite en cada página: el pie lleva a «Sobre mí». */ -}}
+        {{- $sobreMi := site.GetPage "/sobre-mi" }}
+        {{- if and site.Params.correoUsuario site.Params.correoDominio $sobreMi }}<a href="{{ $sobreMi.RelPermalink }}#contacto">Contacto</a>
+        {{- else }}<span>[TU CORREO]</span>{{ end -}}
+      </li>
+    </ul>
+  </div>
+</footer>

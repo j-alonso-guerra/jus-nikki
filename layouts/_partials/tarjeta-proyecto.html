@@ -1,0 +1,17 @@
+{{- /* Tarjeta de un proyecto de la familia Ju's. Recibe un elemento de data/proyectos.yaml. */ -}}
+{{- $estados := dict "construccion" "En construcción" "siguiente" "Siguiente" "idea" "Idea" "listo" "Listo" }}
+{{- $estado := .estado | default "idea" }}
+{{- if not (index $estados $estado) }}
+  {{- warnf "proyectos.yaml: estado desconocido %q en %s; se muestra como «Idea»" $estado .repo }}
+  {{- $estado = "idea" }}
+{{- end }}
+<li class="familia__elemento">
+  {{ if .url }}<a class="proyecto" href="{{ .url }}">{{ else }}<div class="proyecto">{{ end }}
+    <span class="proyecto__cabeza">
+      <span class="proyecto__kanji" lang="ja" aria-hidden="true">{{ .kanji }}</span>
+      <span class="estado estado--{{ $estado }}">{{ index $estados $estado }}</span>
+    </span>
+    <span class="proyecto__repo">{{ .repo }}</span>
+    <span class="proyecto__descripcion">{{ .lectura }}, «{{ .significado }}». {{ .descripcion }}</span>
+  {{ if .url }}</a>{{ else }}</div>{{ end }}
+</li>

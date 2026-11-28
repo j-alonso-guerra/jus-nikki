@@ -1,0 +1,15 @@
+{{- /* Correo de contacto enmascarado, sin JavaScript. Uso en Markdown: {{< correo >}}
+
+       Las personas ven y copian la dirección real: los tramos «trampa» llevan
+       display:none, así que no se muestran, no se copian y no los lee un lector
+       de pantalla. Un bot que lee el HTML no encuentra la dirección seguida, y si
+       quita las etiquetas se lleva una dirección falsa.
+
+       No lleva enlace mailto a propósito: lo expondría entero. */ -}}
+{{- $usuario := site.Params.correoUsuario -}}
+{{- $dominio := site.Params.correoDominio -}}
+{{- if and $usuario $dominio -}}
+<span class="correo">{{ $usuario }}<span class="correo__trampa">.sin-bots</span>&#64;<span class="correo__trampa">quita-esto.</span>{{ $dominio }}</span>
+{{- else -}}
+[TU CORREO]
+{{- end -}}

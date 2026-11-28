@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $diario := site.GetPage "/diario" }}
+{{- $proyectos := site.GetPage "/proyectos" }}
+<section class="portada contenedor">
+  <div class="portada__texto">
+    <p class="portada__etiqueta">nikki (<span lang="ja">日記</span>) · diario</p>
+    <h1 class="portada__titulo">{{ .Title }}</h1>
+    {{- with .Params.frase }}
+    <p class="portada__frase">{{ . }}</p>
+    {{- end }}
+    <div class="portada__botones">
+      <a class="boton" href="{{ $diario.RelPermalink }}">Ver el diario</a>
+      <a class="boton boton--borde" href="{{ $proyectos.RelPermalink }}">Ver los proyectos</a>
+    </div>
+  </div>
+  <div class="portada__kanji" lang="ja" aria-hidden="true">日記</div>
+</section>
+
+<div class="olas olas--franja" aria-hidden="true"></div>
+
+<section class="seccion seccion--entradas contenedor" aria-labelledby="ultimas-entradas">
+  <div class="seccion__cabeza seccion__cabeza--fila">
+    <h2 id="ultimas-entradas">Últimas entradas</h2>
+    <a class="enlace-fuerte" href="{{ $diario.RelPermalink }}">Todo el diario</a>
+  </div>
+  {{- with first 3 $diario.RegularPages.ByDate.Reverse }}
+  <div class="entradas">
+    {{- range . }}
+    {{ partial "tarjeta-entrada.html" (dict "pagina" . "nivel" 3) }}
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="vacio">Todavía no hay entradas.</p>
+  {{- end }}
+</section>
+
+<section class="seccion seccion--familia contenedor" aria-labelledby="familia">
+  <div class="seccion__cabeza">
+    <h2 id="familia">La familia Ju's</h2>
+    <p class="seccion__intro">Cada proyecto lleva una palabra japonesa que dice lo que hace. Todos son de código abierto.</p>
+  </div>
+  <ul class="familia" role="list">
+    {{- range hugo.Data.proyectos }}
+    {{ partial "tarjeta-proyecto.html" . }}
+    {{- end }}
+    <li class="familia__elemento">
+      <div class="proyecto proyecto--vacio">
+        <span class="proyecto__repo">jus-[?]</span>
+        <span>El siguiente todavía no tiene nombre.</span>
+      </div>
+    </li>
+  </ul>
+</section>
+{{ end }}

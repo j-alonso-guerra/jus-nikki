@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="pagina contenedor">
+  <h1 class="pagina__titulo">{{ .Title }}</h1>
+  {{- with .Content }}
+  <div class="prosa">{{ . }}</div>
+  {{- end }}
+  {{- with .RegularPages.ByDate.Reverse }}
+  <div class="entradas">
+    {{- range . }}
+    {{ partial "tarjeta-entrada.html" (dict "pagina" . "nivel" 2) }}
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}

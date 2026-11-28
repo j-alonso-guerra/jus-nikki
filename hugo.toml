@@ -1,0 +1,47 @@
+# El workflow de publicación sustituye baseURL por la dirección real de GitHub Pages.
+# Cuando haya dominio propio, cámbialo aquí.
+baseURL = "https://j-alonso-guerra.github.io/jus-nikki/"
+title = "Ju's Nikki"
+defaultContentLanguage = "es"
+disableKinds = ["taxonomy", "term"]
+
+[languages.es]
+  locale = "es"
+  label = "Español"
+
+[params]
+  descripcion = "Un diario en video y en código. Lo que construyo, lo que aprendo y por dónde ando."
+  autor = "J. Alonso Guerra"
+  presentacion = "Ingeniero backend. Go, eventos y sistemas que escalan sin enredarse."
+  github = "https://github.com/j-alonso-guerra"
+  # Todavía no hay canal de video: mientras esté vacío, el pie no lo muestra.
+  canalVideo = ""   # URL completa del canal, cuando exista
+  # Correo de contacto, partido en dos a propósito: así la dirección completa no
+  # aparece seguida ni en este repo ni en el HTML. Solo se muestra, enmascarada,
+  # en «Sobre mí» (shortcode «correo»); el pie enlaza a esa sección.
+  correoUsuario = "juniorguerrac17"
+  correoDominio = "gmail.com"
+
+[[menus.main]]
+  name = "Diario"
+  pageRef = "/diario"
+  weight = 10
+
+[[menus.main]]
+  name = "Proyectos"
+  pageRef = "/proyectos"
+  weight = 20
+
+[[menus.main]]
+  name = "Kage"
+  pageRef = "/kage"
+  weight = 30
+
+[[menus.main]]
+  name = "Sobre mí"
+  pageRef = "/sobre-mi"
+  weight = 40
+
+# «Ju's» se escribe con apóstrofo recto en todo el sitio; sin esto, Markdown lo curva.
+[markup.goldmark.extensions.typographer]
+  apostrophe = "&#39;"

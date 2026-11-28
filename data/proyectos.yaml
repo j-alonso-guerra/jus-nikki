@@ -1,0 +1,43 @@
+# La familia Ju's. Una entrada por proyecto.
+# estado: construccion | siguiente | idea | listo
+# url es opcional: sin ella, la tarjeta no enlaza a ningún sitio.
+
+- repo: jus-kage
+  kanji: 影
+  lectura: Kage
+  significado: sombra
+  descripcion: "Mi agente personal: un núcleo propio y un perfil por empresa."
+  estado: construccion
+  url: https://github.com/j-alonso-guerra/jus-kage
+
+- repo: jus-nikki
+  kanji: 日記
+  lectura: Nikki
+  significado: diario
+  descripcion: "Esta página: el diario y la puerta a todo lo demás."
+  estado: siguiente
+  url: https://github.com/j-alonso-guerra/jus-nikki
+
+# Las tres descripciones siguientes vienen del diseño de referencia
+# y están [PENDIENTES DE CONFIRMAR] por el usuario.
+
+- repo: jus-kiri
+  kanji: 切り
+  lectura: Kiri
+  significado: corte
+  descripcion: "Convierte mis videos largos en clips verticales con subtítulos y los programa."
+  estado: idea
+
+- repo: jus-hashi
+  kanji: 橋
+  lectura: Hashi
+  significado: puente
+  descripcion: "Piezas de mensajería en Go que comparten los demás proyectos."
+  estado: idea
+
+- repo: jus-michi
+  kanji: 道
+  lectura: Michi
+  significado: camino
+  descripcion: "Bitácora de mis viajes en moto: rutas, gasolina y mantenimiento."
+  estado: idea
