@@ -1,2 +1,5 @@
-{{- /* Recibe el campo «tipo» de una entrada y devuelve el texto que se muestra. */ -}}
-{{- return (cond (eq . "codigo") "bitácora de código" "video") -}}
+{{- /* Recibe el campo «tipo» de una entrada y devuelve el texto que se muestra.
+       Hoy solo existe «codigo». El tipo «video» del plan está en pausa hasta que
+       haya canal; para recuperarlo, añade aquí su etiqueta. */ -}}
+{{- $etiquetas := dict "codigo" "bitácora de código" -}}
+{{- return (index $etiquetas (. | default "codigo") | default (index $etiquetas "codigo")) -}}

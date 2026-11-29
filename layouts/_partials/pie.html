@@ -8,9 +8,6 @@
       {{- with site.Params.github }}
       <li><a href="{{ . }}">GitHub</a></li>
       {{- end }}
-      {{- with site.Params.canalVideo }}
-      <li><a href="{{ . }}">Canal de video</a></li>
-      {{- end }}
       <li>
         {{- /* El correo no se repite en cada página: el pie lleva a «Sobre mí». */ -}}
         {{- $sobreMi := site.GetPage "/sobre-mi" }}

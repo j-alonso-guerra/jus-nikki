@@ -8,8 +8,8 @@ sin frameworks y sin JavaScript. La especificación completa está en [PLAN.md](
 Publicado en <https://j-alonso-guerra.github.io/jus-nikki/>.
 
 **Estado: fase 1 terminada** (sitio base: portada, estilos, cabecera, pie y publicación
-automática). El diario con filtro y video, la página de proyectos y la vista de Kage son las
-fases 2 a 4 y todavía no existen: hoy esas páginas solo muestran un marcador.
+automática). El diario completo, la página de proyectos y la vista de Kage son las fases 2
+a 4 y todavía no existen: hoy esas páginas solo muestran un marcador.
 
 ## Uso
 
@@ -39,15 +39,13 @@ se construye y se publica solo.
 ---
 title: "Título de la entrada"
 date: 2026-12-01
-tipo: video              # video | codigo
-video: "https://…"       # opcional
 miniatura: "img/x.jpg"   # opcional; ruta dentro de static/
 proyecto: jus-kage       # opcional; enlaza la entrada con un proyecto
 ---
 ```
 
-El video incrustado y el arquetipo para `hugo new` llegan en la fase 2. Los videos no se
-guardan en el repo.
+Todas las entradas son bitácoras de código. Sin `miniatura`, la tarjeta muestra un recuadro
+índigo con el nombre del proyecto. El arquetipo para `hugo new` llega en la fase 2.
 
 ## Estructura
 
@@ -100,5 +98,7 @@ dominio propio basta con configurarlo en GitHub y cambiar `baseURL` en `hugo.tom
 - **Estructura de plantillas.** Se usa la que documenta Hugo hoy (`layouts/home.html`,
   `_partials/`, `_shortcodes/`) en lugar de `_default/`, `index.html` y `partials/`.
 - **Enlaces de la portada.** Los botones llevan a `/diario/` y `/proyectos/`, no a anclas.
-- **Pie.** No hay canal de video todavía, así que no se muestra. El correo no va en el pie:
-  hay un enlace «Contacto» que lleva a «Sobre mí».
+- **Sin video por ahora.** El plan describe un diario en video y en código, pero todavía no
+  hay canal. No existen el tipo `video`, el campo `video` ni el enlace al canal en el pie, y
+  la portada habla solo de código. Cuando haya canal, se retoma lo que dice el plan.
+- **Pie.** El correo no va en el pie: hay un enlace «Contacto» que lleva a «Sobre mí».

@@ -10,12 +10,10 @@ disableKinds = ["taxonomy", "term"]
   label = "Español"
 
 [params]
-  descripcion = "Un diario en video y en código. Lo que construyo, lo que aprendo y por dónde ando."
+  descripcion = "Un diario de código. Lo que construyo, lo que aprendo y por dónde ando."
   autor = "J. Alonso Guerra"
   presentacion = "Ingeniero backend. Go, eventos y sistemas que escalan sin enredarse."
   github = "https://github.com/j-alonso-guerra"
-  # Todavía no hay canal de video: mientras esté vacío, el pie no lo muestra.
-  canalVideo = ""   # URL completa del canal, cuando exista
   # Correo de contacto, partido en dos a propósito: así la dirección completa no
   # aparece seguida ni en este repo ni en el HTML. Solo se muestra, enmascarada,
   # en «Sobre mí» (shortcode «correo»); el pie enlaza a esa sección.

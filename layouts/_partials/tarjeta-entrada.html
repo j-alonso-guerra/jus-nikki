@@ -3,17 +3,14 @@
        «nivel» es el nivel del encabezado del título (3 por defecto). */ -}}
 {{- $p := .pagina }}
 {{- $nivel := .nivel | default 3 }}
-{{- $tipo := $p.Params.tipo | default "video" }}
 <article class="entrada">
   <a class="entrada__enlace" href="{{ $p.RelPermalink }}">
     {{- if $p.Params.miniatura }}
     <img class="entrada__miniatura" src="{{ $p.Params.miniatura | relURL }}" alt="" loading="lazy">
-    {{- else if eq $tipo "codigo" }}
-    <span class="entrada__miniatura entrada__miniatura--codigo" aria-hidden="true">$ {{ $p.Params.proyecto | default "_" }}</span>
     {{- else }}
-    <span class="entrada__miniatura" aria-hidden="true">video</span>
+    <span class="entrada__miniatura entrada__miniatura--codigo" aria-hidden="true">$ {{ $p.Params.proyecto | default "_" }}</span>
     {{- end }}
-    <span class="entrada__meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time> · {{ partial "etiqueta-tipo.html" $tipo }}</span>
+    <span class="entrada__meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time> · {{ partial "etiqueta-tipo.html" $p.Params.tipo }}</span>
     {{ printf "<h%d class=\"entrada__titulo\">" $nivel | safeHTML }}{{ $p.Title }}{{ printf "</h%d>" $nivel | safeHTML }}
   </a>
 </article>

@@ -2,7 +2,7 @@
 <article class="pagina contenedor">
   <header class="pagina__cabeza">
     {{- if eq .Section "diario" }}
-    <p class="pagina__meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ partial "etiqueta-tipo.html" (.Params.tipo | default "video") }}</p>
+    <p class="pagina__meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ partial "etiqueta-tipo.html" .Params.tipo }}</p>
     {{- end }}
     <h1 class="pagina__titulo">{{ .Title }}</h1>
   </header>
